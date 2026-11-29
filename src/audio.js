@@ -18,7 +18,7 @@ async function sintetizar(dur, armar) {
 
 export const SONIDOS = [
   {
-    id: 'bocina', nombre: 'Bocina de estadio', dur: 1.6,
+    id: 'bocina', nombre: 'Stadium air horn', dur: 1.6,
     armar(oc) {
       const out = oc.createGain(); out.gain.value = 0
       const lp = oc.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 2800
@@ -60,7 +60,7 @@ export const SONIDOS = [
     },
   },
   {
-    id: 'latido', nombre: 'Latido', dur: 1.8,
+    id: 'latido', nombre: 'Heartbeat', dur: 1.8,
     armar(oc) {
       ;[0, 0.22, 0.9, 1.12].forEach((t, i) => {
         const o = oc.createOscillator(); o.frequency.setValueAtTime(75, t); o.frequency.exponentialRampToValueAtTime(40, t + 0.16)

@@ -12,13 +12,13 @@ function corazon(g, cx, cy, s) {
 
 export const DEMOS = [
   {
-    id: 'jaja', nombre: 'JAJAJA', sonido: 'badum', color: '#FFC93C',
+    id: 'jaja', nombre: 'HAHAHA', sonido: 'badum', color: '#FFC93C',
     dibujar(g, t) {
       g.fillStyle = '#FFC93C'; g.fillRect(0, 0, S, S)
       g.fillStyle = '#FFB000'
       for (let i = 0; i < 9; i++) { g.beginPath(); g.arc((i * 97 + t * 40) % (S + 80) - 40, 70 + ((i * 53) % 380), 18 + (i % 3) * 10, 0, 7); g.fill() }
       g.font = `800 112px ${FUENTE}`; g.textAlign = 'center'; g.textBaseline = 'middle'
-      ;['J', 'A', 'J', 'A', 'J', 'A'].forEach((l, i) => {
+      ;['H', 'A', 'H', 'A', 'H', 'A'].forEach((l, i) => {
         const fila = i < 3 ? 0 : 1, col = i % 3
         g.save(); g.translate(126 + col * 130, 190 + fila * 150 + Math.sin(t * 11 + i * 0.9) * 26)
         g.rotate(Math.sin(t * 8 + i) * 0.16)
@@ -28,7 +28,7 @@ export const DEMOS = [
     },
   },
   {
-    id: 'bocina', nombre: 'Bocina', sonido: 'bocina', color: '#3A4BFF',
+    id: 'bocina', nombre: 'Air horn', sonido: 'bocina', color: '#3A4BFF',
     dibujar(g, t) {
       g.fillStyle = '#3A4BFF'; g.fillRect(0, 0, S, S)
       const tiembla = Math.sin(t * 70) * 3
@@ -48,7 +48,7 @@ export const DEMOS = [
     },
   },
   {
-    id: 'latido', nombre: 'Latido', sonido: 'latido', color: '#FF4F2B',
+    id: 'latido', nombre: 'Heartbeat', sonido: 'latido', color: '#FF4F2B',
     dibujar(g, t) {
       g.fillStyle = '#FF4F2B'; g.fillRect(0, 0, S, S)
       const tt = t % 0.9, pulso = Math.max(Math.exp(-tt * 14), tt > 0.22 ? Math.exp(-(tt - 0.22) * 14) * 0.7 : 0)
@@ -66,7 +66,7 @@ export const DEMOS = [
 export function fuenteDemo(demo) {
   const c = document.createElement('canvas'); c.width = c.height = S
   const g = c.getContext('2d')
-  return { kind: 'demo', id: demo.id, nombre: `Ejemplo · ${demo.nombre}`, w: S, h: S, duration: Infinity, frame(t) { g.save(); demo.dibujar(g, t); g.restore(); return c } }
+  return { kind: 'demo', id: demo.id, nombre: `Example · ${demo.nombre}`, w: S, h: S, duration: Infinity, frame(t) { g.save(); demo.dibujar(g, t); g.restore(); return c } }
 }
 
 export async function fuenteVideo(url, { nombre, cors } = {}) {
@@ -75,7 +75,7 @@ export async function fuenteVideo(url, { nombre, cors } = {}) {
   if (cors) v.crossOrigin = 'anonymous'
   await new Promise((res, rej) => {
     v.onloadeddata = res
-    v.onerror = () => rej(new Error('No pude abrir ese video. Prueba con un MP4 o MOV de tu galería.'))
+    v.onerror = () => rej(new Error('Couldn’t open that video. Try an MP4 or MOV from your gallery.'))
     v.src = url; v.load()
   })
   let dur = v.duration
@@ -149,10 +149,10 @@ export const hayGiphy = !!GIPHY_KEY
 export async function buscarGifs(q) {
   if (!GIPHY_KEY) throw new Error('sin-llave')
   const base = q.trim()
-    ? `https://api.giphy.com/v1/gifs/search?q=${encodeURIComponent(q)}&lang=es&`
+    ? `https://api.giphy.com/v1/gifs/search?q=${encodeURIComponent(q)}&lang=en&`
     : 'https://api.giphy.com/v1/gifs/trending?'
   const r = await fetch(`${base}api_key=${GIPHY_KEY}&limit=24&rating=pg-13`)
-  if (!r.ok) throw new Error('GIPHY no respondió')
+  if (!r.ok) throw new Error('GIPHY didn’t respond')
   const j = await r.json()
   return j.data.map((d) => ({
     id: d.id, titulo: d.title || 'GIF',
