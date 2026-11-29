@@ -1,0 +1,36 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Hoja de stickers: papel periwinkle, tinta índigo, coral de bocina como único acento fuerte. */
+:root {
+  --papel: #ECEEFF; --superficie: #FFFFFF; --suave: #F5F6FF; --tinta: #1B1A3A; --tenue: #5F628C;
+  --linea: #D3D6F3; --acento: #FF4F2B; --cobalto: #3A4BFF; color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --papel: #11122B; --superficie: #1C1E45; --suave: #171938; --tinta: #F0F0FF; --tenue: #A3A6D6;
+    --linea: #2E3168; --acento: #FF6A4A; --cobalto: #8C96FF; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --papel: #11122B; --superficie: #1C1E45; --suave: #171938; --tinta: #F0F0FF; --tenue: #A3A6D6;
+  --linea: #2E3168; --acento: #FF6A4A; --cobalto: #8C96FF; color-scheme: dark;
+}
+html, body, #root { min-height: 100%; }
+body { margin: 0; background: var(--papel); color: var(--tinta); font-family: Onest, system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+.gutter { padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+.troquel { background: var(--superficie); border: 1px solid var(--linea); border-radius: 22px; }
+.chip { border: 1.5px solid var(--linea); background: var(--superficie); border-radius: 999px; padding: 8px 14px; font-weight: 500; font-size: 14px; transition: border-color .15s, background .15s; }
+.chip:hover { border-color: var(--tenue); }
+.chip[aria-pressed="true"] { border-color: var(--tinta); background: var(--tinta); color: var(--papel); }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; border-radius: 16px; padding: 12px 16px; font-weight: 600; font-size: 15px; transition: transform .12s, background .15s; }
+.btn:active { transform: scale(.97); }
+.btn-acento { background: var(--acento); color: #fff; }
+.btn-tinta { background: var(--tinta); color: var(--papel); }
+.btn-borde { border: 1.5px solid var(--linea); background: var(--superficie); color: var(--tinta); }
+.btn:disabled { opacity: .45; pointer-events: none; }
+.etq { font-family: "JetBrains Mono", ui-monospace, monospace; font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--tenue); }
+input[type="range"] { accent-color: var(--acento); width: 100%; }
+:focus-visible { outline: 2.5px solid var(--cobalto); outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; } }
